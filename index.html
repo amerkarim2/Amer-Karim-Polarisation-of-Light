@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — استقطاب الضوء</title>
+<style>
+  :root{--bg:#0f1720;--card:#16222e;--line:#27394a;--ink:#e8eef4;--dim:#9db0c2;--ok:#3ddc97;--bad:#ff6b6b;--accent:#4aa8ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7;padding:20px 14px 60px}
+  header{max-width:900px;margin:0 auto 22px}
+  h1{font-size:1.5rem;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:.95rem;margin:0}
+  main{max-width:900px;margin:0 auto;display:grid;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:1.1rem;margin:0 0 4px}
+  .hint{color:var(--dim);font-size:.88rem;margin:0 0 14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  label{display:block;font-size:.9rem;color:var(--dim);margin-bottom:5px}
+  input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c141c;color:var(--ink);font-size:1rem;font-family:inherit}
+  input.ltr{direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace}
+  button{margin-top:14px;padding:10px 22px;border:0;border-radius:10px;background:var(--accent);color:#04121f;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .out{margin-top:14px;font-size:.98rem}
+  .out table{width:100%;border-collapse:collapse}
+  .out td,.out th{padding:6px 6px;border-top:1px solid var(--line);text-align:right}
+  .out td:first-child{color:var(--dim);width:48%}
+  .out th{color:var(--dim);font-weight:600;font-size:.86rem;border-top:0}
+  .err{color:var(--bad)}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Consolas","Courier New",monospace}
+  code{background:#0c141c;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:"Consolas","Courier New",monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  footer{max-width:900px;margin:26px auto 0;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>استقطاب الضوء</h1>
+  <p class="sub">قانون مالوس بين شريحتين <code>I = I0 cos²θ</code>، والشدة الباقية بعد سلسلة شرائح، والزاوية التي ينعكس عندها الضوء مستقطباً تماماً. كل رقم على الصفحة يخرج من <code>lib.js</code>، وهو نفس الملف الذي يشغّل الاختبارات.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>١) شريحتان</h2>
+    <p class="hint">شدة الضوء الساقط والزاوية بين محورَي الشريحتين. مثال: <code>100</code> و<code>60</code> درجة.</p>
+    <div class="row">
+      <div><label for="i0">الشدة الساقطة</label><input id="i0" class="ltr" value="100" autocomplete="off"></div>
+      <div><label for="ang">الزاوية بين المحورين (درجة)</label><input id="ang" class="ltr" value="60" autocomplete="off"></div>
+    </div>
+    <button id="btnMalus" type="button">احسب الشدة</button>
+    <div class="out" id="malusout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢) سلسلة شرائح</h2>
+    <p class="hint">اكتب زوايا الشرائح بالترتيب بينها فاصلة. مثال: <code>0, 45, 90</code> — وهي الحالة اللي بتفاجئ الطلبة: شريحتان متعامدتان بتمنعوا الضوء، وشرطية في النص بينهم بتمرّر ثُمنه.</p>
+    <div class="row">
+      <div><label for="si0">الشدة الساقطة (غير مستقطبة)</label><input id="si0" class="ltr" value="100" autocomplete="off"></div>
+      <div><label for="angles">زوايا الشرائح (درجة)</label><input id="angles" class="ltr" value="0, 45, 90" autocomplete="off"></div>
+    </div>
+    <button id="btnStack" type="button">احسب السلسلة</button>
+    <div class="out" id="stackout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣) زاوية بروستر</h2>
+    <p class="hint">الزاوية التي ينعكس عندها الضوء مستقطباً تماماً: <code>tan θ = n2 / n1</code>. مثال: من الهواء إلى الزجاج <code>1.5</code>.</p>
+    <div class="row">
+      <div><label for="n1">معامل انكسار الوسط الأول</label><input id="n1" class="ltr" value="1" autocomplete="off"></div>
+      <div><label for="n2">معامل انكسار الوسط الثاني</label><input id="n2" class="ltr" value="1.5" autocomplete="off"></div>
+    </div>
+    <button id="btnBrewster" type="button">احسب الزاوية</button>
+    <div class="out" id="breout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤) الزاوية لنسبة معينة</h2>
+    <p class="hint">النسبة الباقية من الشدة، مثل <code>0.5</code> للنصف.</p>
+    <div class="row">
+      <div><label for="frac">النسبة الباقية</label><input id="frac" class="ltr" value="0.5" autocomplete="off"></div>
+      <div></div>
+    </div>
+    <button id="btnFrac" type="button">احسب الزاوية</button>
+    <div class="out" id="fracout"></div>
+  </section>
+</main>
+<footer>Amer Karim — أداة استقطاب الضوء للثانوية العامة. الشدة بوحدات نسبية، والزوايا بالدرجات.</footer>
+<script src="lib.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = window.Polarisation;
+
+  function ltr(t) { return '<span class="ltr">' + t + '</span>'; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function row(label, value) { return '<tr><td>' + label + '</td><td>' + value + '</td></tr>'; }
+  function fail(id, e) { document.getElementById(id).innerHTML = '<span class="err">' + esc(e.message || e) + '</span>'; }
+  function val(id) { return document.getElementById(id).value; }
+  function f(x, d) { return Number(x).toFixed(d === undefined ? 4 : d); }
+
+  function runMalus() {
+    try {
+      var r = P.malus({ incident: val('i0'), angleDeg: val('ang') });
+      var note = r.crossed ? 'الشريحتان متعامدتان: الضوء بيتوقف تماماً'
+        : (r.parallel ? 'المحوران متوازيان: الضوء بيعدي زي ما هو' : 'الشدة الباقية من قانون مالوس');
+      document.getElementById('malusout').innerHTML = '<table>' +
+        row('الشدة الساقطة', ltr(f(r.incident, 2))) +
+        row('الزاوية المستخدمة', ltr(f(r.angleDeg, 2) + ' °')) +
+        row('النسبة الباقية', ltr(f(r.ratio, 4))) +
+        row('الشدة النافذة', ltr(f(r.transmitted, 4))) +
+        row('ملاحظة', esc(note)) +
+        '</table>';
+    } catch (e) { fail('malusout', e); }
+  }
+
+  function runStack() {
+    try {
+      var angles = val('angles').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return s !== ''; });
+      var r = P.stack({ incident: val('si0'), anglesDeg: angles });
+      var h = '<table>' + row('عدد الشرائح', ltr(String(r.sheets))) +
+        row('الشدة النافذة', ltr(f(r.transmitted, 4))) +
+        row('نسبتها إلى الساقطة', ltr(f(r.fraction, 5))) + '</table>';
+      h += '<table><tr><th>الشريحة</th><th>الزاوية</th><th>قبل</th><th>بعد</th></tr>';
+      for (var i = 0; i < r.rows.length; i++) {
+        var x = r.rows[i];
+        h += '<tr><td>' + ltr(String(x.n)) + '</td><td>' + ltr(f(x.angleDeg, 1)) + '</td><td>' + ltr(f(x.before, 3)) +
+             '</td><td>' + ltr(f(x.after, 4)) + '</td></tr>';
+      }
+      h += '</table>';
+      document.getElementById('stackout').innerHTML = h;
+    } catch (e) { fail('stackout', e); }
+  }
+
+  function runBrewster() {
+    try {
+      var r = P.brewster({ n1: val('n1'), n2: val('n2') });
+      document.getElementById('breout').innerHTML = '<table>' +
+        row('زاوية بروستر', ltr(f(r.angleDeg, 4) + ' °')) +
+        row('زاوية الانكسار عندها', ltr(f(r.refractedDeg, 4) + ' °')) +
+        row('التحقق من قانون سنل', ltr(f(r.ratioCheck, 6))) +
+        row('معنى النتيجة', esc(r.note)) +
+        '</table>';
+    } catch (e) { fail('breout', e); }
+  }
+
+  function runFrac() {
+    try {
+      var r = P.angleForFraction({ fraction: val('frac') });
+      document.getElementById('fracout').innerHTML = '<table>' +
+        row('النسبة المطلوبة', ltr(f(r.fraction, 4))) +
+        row('الزاوية اللازمة', ltr(f(r.angleDeg, 4) + ' °')) +
+        '</table>';
+    } catch (e) { fail('fracout', e); }
+  }
+
+  document.getElementById('btnMalus').addEventListener('click', runMalus);
+  document.getElementById('btnStack').addEventListener('click', runStack);
+  document.getElementById('btnBrewster').addEventListener('click', runBrewster);
+  document.getElementById('btnFrac').addEventListener('click', runFrac);
+  document.getElementById('ang').addEventListener('keydown', function (e) { if (e.key === 'Enter') runMalus(); });
+  document.getElementById('angles').addEventListener('keydown', function (e) { if (e.key === 'Enter') runStack(); });
+  document.getElementById('n2').addEventListener('keydown', function (e) { if (e.key === 'Enter') runBrewster(); });
+  document.getElementById('frac').addEventListener('keydown', function (e) { if (e.key === 'Enter') runFrac(); });
+
+  runMalus();
+  runStack();
+  runBrewster();
+  runFrac();
+}());
+</script>
+</body>
+</html>
